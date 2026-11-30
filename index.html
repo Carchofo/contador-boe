@@ -47,6 +47,7 @@ h2{font:400 30px/1 var(--display);text-transform:uppercase;margin:0}
 .feed a{color:var(--ink);text-decoration:none;min-width:0}
 .feed a:hover{text-decoration:underline}
 .feed mark{background:var(--stamp);color:#16202b;padding:0 2px}
+.src{font:12px var(--mono);color:var(--muted);text-align:center;margin:0}.src a{color:inherit}
 .note{font:13px/1.55 var(--mono);color:var(--muted);border-left:4px solid var(--stamp);padding-left:12px;max-width:80ch}
 .note a{color:inherit}
 .status{font:12px var(--mono);color:var(--muted)}
@@ -75,12 +76,7 @@ a:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
     <div class="stat"><b id="sLO">–</b><span>Leyes orgánicas publicadas</span></div>
   </section>
 
-  <section style="display:flex;flex-direction:column;gap:14px">
-    <h2>Lo que sí ha publicado el BOE</h2>
-    <ul class="feed" id="feed"><li><time>…</time><span class="status">Leyendo el BOE…</span></li></ul>
-  </section>
-
-  <p class="note">Cómo contamos: leemos cada BOE de los últimos 30 días en la <a href="https://www.boe.es/datosabiertos/" target="_blank" rel="noopener">API de datos abiertos del BOE</a> y revisamos todas las disposiciones generales (Sección I). En España un derecho fundamental solo se puede suspender declarando el estado de excepción o de sitio (artículo 55 de la Constitución), y solo se puede regular por ley orgánica respetando su contenido esencial (artículos 53 y 81). Sumamos al contador toda declaración de estado de excepción o de sitio y toda ley orgánica que en su título suspenda o derogue un derecho. Las leyes orgánicas aparecen arriba para que cualquiera pueda leerlas. Página independiente, sin relación con el BOE ni con ninguna administración.</p>
+  <p class="src">Fuente: <a href="https://www.boe.es/datosabiertos/" target="_blank" rel="noopener">datos abiertos del BOE</a> · Página independiente</p>
 </div>
 
 <script>
@@ -143,10 +139,6 @@ async function run(){
   $('sNormas').textContent = all.length.toLocaleString('es-ES');
   $('sLO').textContent = lo.length;
   $('updated').textContent = out[0] ? `Último BOE: ${fmtDate(out[0].d)}` : 'No se pudo leer el BOE';
-  const show = [...supr, ...lo.filter(x=>!supr.includes(x)), ...all.filter(x=>!lo.includes(x))].slice(0,15).sort((a,b)=>b.d.localeCompare(a.d));
-  $('feed').innerHTML = show.map(i =>
-    `<li><time>${fmtDate(i.d)}</time><a href="${esc(i.u||'https://www.boe.es')}" target="_blank" rel="noopener">${esc(i.t||i.id)}</a></li>`).join('')
-    || '<li><time>–</time><span class="status">No se pudo leer el BOE.</span></li>';
 }
 dayCount();
 run();
