@@ -86,9 +86,9 @@ a:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
 <script>
 const API = d => `https://www.boe.es/datosabiertos/api/boe/sumario/${d}`;
 const DAYS = 30;
-// Fecha de las elecciones (día 1). AAAA-MM-DD
-const DIA1 = '2026-11-22';
-function dayCount(){ const a=new Date(DIA1+'T00:00:00'), n=new Date(); n.setHours(0,0,0,0); $('dayN').textContent=(Math.floor((n-a)/864e5)+1).toLocaleString('es-ES'); }
+// Fecha de las elecciones (día 0); el día siguiente es el día 1. AAAA-MM-DD
+const DIA1 = '2026-11-29';
+function dayCount(){ const a=new Date(DIA1+'T00:00:00'), n=new Date(); n.setHours(0,0,0,0); $('dayN').textContent=Math.max(1, Math.round((n-a)/864e5)).toLocaleString('es-ES'); }
 const $ = id => document.getElementById(id);
 const ymd = d => d.toISOString().slice(0,10).replace(/-/g,'');
 const arr = x => x == null ? [] : (Array.isArray(x) ? x : [x]);
