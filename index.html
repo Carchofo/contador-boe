@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Contador de Libertades</title>
+<title>Contador de libertades y derechos sesgados</title>
 <meta name="description" content="Contador en directo, con la API de datos abiertos del BOE, de los derechos y libertades que nos quitan.">
 <meta property="og:title" content="El ultramegaturbofascismo ha llegado">
 <meta property="og:description" content="Contador en directo de derechos y libertades suprimidos. Datos reales de la API del BOE.">
@@ -25,6 +25,7 @@
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
 .wrap{max-width:1000px;margin:0 auto;padding-block:32px 56px;display:flex;flex-direction:column;gap:36px}
+.brand{font:400 clamp(22px,3.4vw,30px)/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em;margin-bottom:-24px}
 .tape{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);padding-bottom:10px}
 .live{color:var(--alarm);display:inline-flex;align-items:center;gap:8px}
 .dayc b{color:var(--alarm);font-size:15px}
@@ -58,6 +59,7 @@ a:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
 </head>
 <body>
 <div class="wrap">
+  <div class="brand">Contador de libertades y derechos sesgados</div>
   <div class="tape"><span class="live">En directo desde el BOE</span><span class="dayc">Día <b id="dayN">–</b> desde la ascensión</span><span id="updated">Conectando…</span></div>
 
   <header style="display:flex;flex-direction:column;gap:18px">
