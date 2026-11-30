@@ -54,6 +54,7 @@ h2{font:400 30px/1 var(--display);text-transform:uppercase;margin:0}
 .note{font:13px/1.55 var(--mono);color:var(--muted);border-left:4px solid var(--stamp);padding-left:12px;max-width:80ch}
 .note a{color:inherit}
 .status{font:12px var(--mono);color:var(--muted)}
+@media (max-width:640px){.tape{flex-direction:column;align-items:flex-start;gap:10px;font-size:17px;letter-spacing:.08em}.dayc{font-size:22px}.dayc b{font-size:34px}#updated{font-size:17px}.live::before{width:12px;height:12px}}
 @media (max-width:640px){.stats{grid-template-columns:1fr}.feed li{grid-template-columns:1fr;gap:2px}}
 @media (prefers-reduced-motion:reduce){.live::before{animation:none}}
 a:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
