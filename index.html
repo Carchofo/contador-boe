@@ -24,12 +24,23 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
-.wrap{max-width:1000px;margin:0 auto;padding-block:32px 56px;display:flex;flex-direction:column;gap:36px}
+.wrap{max-width:1000px;margin:0 auto;padding-block:32px 40px;display:flex;flex-direction:column;justify-content:center;gap:36px;min-height:100vh;min-height:100svh}
 .brand{font:400 clamp(22px,3.4vw,30px)/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em;margin-bottom:-24px}
 .counter .tape{width:100%;border-bottom:0;justify-content:center;padding-bottom:6px}
-.tape{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);padding-bottom:10px}
+.tape{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font:600 14px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);padding-bottom:10px}
 .live{color:var(--alarm);display:inline-flex;align-items:center;gap:8px}
-.dayc b{color:var(--alarm);font-size:15px}
+.clock{display:flex;justify-content:center;gap:clamp(8px,2.2vw,18px);margin:14px 0 18px}
+.unit{display:flex;flex-direction:column;align-items:center;gap:10px}
+.unit>span{font:600 clamp(11px,2.6vw,14px)/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.unit.day>span{color:var(--alarm)}
+.card{position:relative;perspective:500px;background:linear-gradient(#ffffff 0 50%,#ececec 50%);color:#111;border-radius:12px;
+  box-shadow:0 8px 18px rgba(0,0,0,.35),inset 0 -2px 0 rgba(0,0,0,.08);min-width:1.55em;padding:.14em .16em .1em;text-align:center;
+  font:400 clamp(44px,11.5vw,96px)/1 var(--display)}
+.card b{display:block;font-weight:400;transform-origin:50% 50%}
+.card::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:rgba(0,0,0,.6)}
+.card::before{content:"";position:absolute;left:-.06em;right:-.06em;top:calc(50% - .07em);height:.14em;border-inline:.06em solid #b9bfc4;border-radius:2px;z-index:1}
+.card b.flip{animation:flip .5s cubic-bezier(.3,.7,.4,1)}
+@keyframes flip{0%{transform:rotateX(85deg);opacity:.2}100%{transform:none;opacity:1}}
 .live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--alarm);animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.25}}
 h1{font:400 clamp(40px,8vw,92px)/.95 var(--display);text-transform:uppercase;margin:0;letter-spacing:.01em;text-wrap:balance}
@@ -38,7 +49,8 @@ h1{font:400 clamp(40px,8vw,92px)/.95 var(--display);text-transform:uppercase;mar
 h1 em{font-style:normal;background:var(--stamp);color:#16202b;padding:0 .12em}
 .lede{font-size:clamp(17px,2.2vw,20px);max-width:62ch;margin:0;color:var(--muted)}
 .counter{display:flex;flex-direction:column;align-items:center;gap:6px;padding-block:28px;border-block:6px double var(--ink)}
-.num{font:400 clamp(96px,26vw,300px)/.9 var(--display);color:var(--alarm);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.num{display:flex;gap:.06em;font:400 clamp(130px,34vw,280px)/1 var(--display);margin:6px 0 10px}
+.num .card{font-size:1em;min-width:.82em;padding:.1em .12em .06em;border-radius:.06em;color:var(--alarm)}
 .num-label{font:600 13px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.14em;text-align:center;max-width:46ch}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .stat{background:var(--card);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -55,9 +67,9 @@ h2{font:400 30px/1 var(--display);text-transform:uppercase;margin:0}
 .note{font:13px/1.55 var(--mono);color:var(--muted);border-left:4px solid var(--stamp);padding-left:12px;max-width:80ch}
 .note a{color:inherit}
 .status{font:12px var(--mono);color:var(--muted)}
-@media (max-width:640px){.tape{flex-direction:column;align-items:center;text-align:center;gap:10px;font-size:17px;letter-spacing:.08em}.dayc{font-size:22px}.dayc b{font-size:34px}#updated{font-size:17px}.live::before{width:12px;height:12px}}
+@media (max-width:640px){.tape{font-size:13px;letter-spacing:.08em;gap:8px 16px}}
 @media (max-width:640px){.stats{grid-template-columns:1fr}.feed li{grid-template-columns:1fr;gap:2px}}
-@media (prefers-reduced-motion:reduce){.live::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.live::before,.card b.flip{animation:none}}
 a:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
 </style>
 </head>
@@ -71,8 +83,14 @@ a:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
   </header>
 
   <section class="counter" aria-live="polite">
-  <div class="tape"><span class="live">En directo desde el BOE</span><span class="dayc">Día <b id="dayN">–</b> fascista</span><span id="updated">Conectando…</span></div>
-    <div class="num" id="num">0</div>
+  <div class="tape"><span class="live">En directo desde el BOE</span><span id="updated">Conectando…</span></div>
+    <div class="clock" aria-label="Tiempo desde la ascensión">
+      <div class="unit day"><div class="card"><b id="cD">--</b></div><span>Día fascista</span></div>
+      <div class="unit"><div class="card"><b id="cH">--</b></div><span>Horas</span></div>
+      <div class="unit"><div class="card"><b id="cM">--</b></div><span>Min</span></div>
+      <div class="unit"><div class="card"><b id="cS">--</b></div><span>Seg</span></div>
+    </div>
+    <div class="num" id="num"><div class="card"><b>0</b></div></div>
     <div class="num-label" id="numLabel">derechos y libertades suprimidos</div>
   </section>
 
@@ -90,7 +108,14 @@ const API = d => `https://www.boe.es/datosabiertos/api/boe/sumario/${d}`;
 const DAYS = 30;
 // Día 1 = día de las elecciones. AAAA-MM-DD
 const DIA1 = '2026-11-29';
-function dayCount(){ const a=new Date(DIA1+'T00:00:00'), n=new Date(); n.setHours(0,0,0,0); $('dayN').textContent=(Math.round((n-a)/864e5)+1).toLocaleString('es-ES'); }
+const TZ = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function setCard(id,v){ const el=$(id); if(el.textContent===v) return; el.textContent=v; el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); }
+function dayCount(){
+  const p = Object.fromEntries(TZ.formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const dias = Math.round((Date.UTC(+p.year,p.month-1,+p.day) - Date.parse(DIA1+'T00:00:00Z'))/864e5) + 1;
+  setCard('cD', String(Math.max(dias,1)).padStart(2,'0'));
+  setCard('cH', p.hour); setCard('cM', p.minute); setCard('cS', p.second);
+}
 const $ = id => document.getElementById(id);
 const ymd = d => d.toISOString().slice(0,10).replace(/-/g,'');
 const arr = x => x == null ? [] : (Array.isArray(x) ? x : [x]);
@@ -120,7 +145,8 @@ function animate(to){
   el.dataset.v = to;
   const step = now => {
     const p = dur ? Math.min(1,(now-t0)/dur) : 1, e = 1-Math.pow(1-p,3);
-    el.textContent = Math.round(from + (to-from)*e).toLocaleString('es-ES');
+    const v = String(Math.round(from + (to-from)*e));
+    if(el.dataset.s !== v){ el.dataset.s = v; el.innerHTML = [...v].map(c=>`<div class="card"><b class="flip">${c}</b></div>`).join(''); }
     if(p<1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -147,8 +173,9 @@ async function run(){
   $('updated').textContent = out[0] ? `Último BOE: ${fmtDate(out[0].d)}` : 'No se pudo leer el BOE';
 }
 dayCount();
+setInterval(dayCount, 1000);
 run();
-setInterval(()=>{dayCount();run();}, 15*60*1000);
+setInterval(run, 15*60*1000);
 </script>
 </body>
 </html>
